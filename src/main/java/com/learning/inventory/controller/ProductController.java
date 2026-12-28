@@ -48,9 +48,7 @@ public class ProductController {
     public ResponseEntity<Product> getProductById(@PathVariable Long id){
         Product product = productService.getProductByid(id);
 
-        if(product == null){
-            return ResponseEntity.notFound().build();
-        }
+
 
         return ResponseEntity.ok(product);
 
@@ -81,20 +79,14 @@ public class ProductController {
     @PutMapping("/api/products/{id}")
     public ResponseEntity<Product> EditProduct(@PathVariable Long id, @RequestBody Product updatedProduct){
         Product product = productService.editProduct(id, updatedProduct);
-        if(product == null){
-            return ResponseEntity.notFound().build();
-        }
+
 
         return ResponseEntity.ok(product);
     }
 
     @DeleteMapping("/api/products/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id){
-        boolean deleted = productService.deleteProduct(id);
-        if(!deleted){
-            return ResponseEntity.notFound().build();
-        }
-
+        productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
 
     }

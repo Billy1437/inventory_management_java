@@ -1,5 +1,6 @@
 package com.learning.inventory.service;
 
+import com.learning.inventory.exception.ProductNotFoundException;
 import com.learning.inventory.model.Product;
 import org.springframework.stereotype.Service;
 
@@ -30,7 +31,7 @@ public class ProductService {
                 return product;
             }
         }
-        return null;
+        throw new ProductNotFoundException(id);
 
     }
 
@@ -44,9 +45,7 @@ public class ProductService {
     public Product editProduct(Long id, Product updatedProduct){
         Product product = getProductByid(id);
 
-        if(product == null){
-            return null;
-        }
+
 
         product.setName(updatedProduct.getName());
         product.setCategory(updatedProduct.getCategory());
@@ -57,13 +56,11 @@ public class ProductService {
 
     }
 
-    public boolean deleteProduct(Long id){
+    public void deleteProduct(Long id){
         Product product = getProductByid(id);
-        if(product == null){
-            return false;
-        }
+
         products.remove(product);
-        return true;
+
     }
 
 
