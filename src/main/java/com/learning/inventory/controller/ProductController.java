@@ -91,6 +91,11 @@ public class ProductController {
 
     }
 
+    @GetMapping("/api/products/search")
+    public List<Product> searchProducts(@RequestParam String category){
+        return productService.getProductsByCategory(category);
+    }
+
 
 
 

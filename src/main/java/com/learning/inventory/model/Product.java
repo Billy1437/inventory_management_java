@@ -1,16 +1,23 @@
 package com.learning.inventory.model;
 
-public class Product {
+import jakarta.persistence.*;
 
+@Entity
+@Table(name="products")
+
+public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
     private Double price;
     private Integer quantity;
     private String category;
 
     public Product(){
-
     }
+
     public Product(Long id,String name, Double price,
                    Integer quantity,String category){
         this.id = id;
@@ -28,11 +35,11 @@ public class Product {
         return name;
     }
 
-    public double getPrice() {
+    public Double getPrice() {
         return price;
     }
 
-    public int getQuantity() {
+    public Integer getQuantity() {
         return quantity;
     }
 
